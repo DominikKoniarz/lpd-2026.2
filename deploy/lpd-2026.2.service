@@ -1,0 +1,39 @@
+# lpd-2026.2 — Bun.serve on 0.0.0.0:3000
+#
+# App lives in /home/dominik/demo (~/demo). systemd does not expand ~.
+# ProtectHome hides /home; ReadOnlyPaths opens only the app tree.
+# logs/ must already exist: parent is read-only, so the process cannot mkdir it.
+#
+# Install:
+#   sudo cp deploy/lpd-2026.2.service /etc/systemd/system/lpd-2026.2.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now lpd-2026.2.service
+
+[Unit]
+Description=lpd-2026.2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dominik
+Group=dominik
+WorkingDirectory=/home/dominik/demo
+ExecStart=/usr/local/bin/bun index.ts
+Restart=on-failure
+RestartSec=3
+# stdout/stderr -> journald (app also appends logs/server.log)
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=lpd-2026.2
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# whole app tree read-only; logs/ more specific, so it stays writable
+ReadOnlyPaths=/home/dominik/demo
+ReadWritePaths=/home/dominik/demo/logs
+
+[Install]
+WantedBy=multi-user.target
