@@ -1,7 +1,7 @@
 # lpd-2026.2 — Bun.serve on 0.0.0.0:3000
 #
 # App lives in /home/dominik/demo (~/demo). systemd does not expand ~.
-# ProtectHome hides /home; ReadOnlyPaths opens only the app tree.
+# ProtectHome=read-only keeps /home traversable. true hides /home and CHDIR fails.
 # logs/ must already exist: parent is read-only, so the process cannot mkdir it.
 #
 # Install:
@@ -29,10 +29,9 @@ SyslogIdentifier=lpd-2026.2
 
 NoNewPrivileges=true
 ProtectSystem=strict
-ProtectHome=true
+ProtectHome=read-only
 PrivateTmp=true
-# whole app tree read-only; logs/ more specific, so it stays writable
-ReadOnlyPaths=/home/dominik/demo
+# home is read-only; logs/ more specific, so it stays writable
 ReadWritePaths=/home/dominik/demo/logs
 
 [Install]
