@@ -1,23 +1,5 @@
 import fs from "fs";
-
-export const log = async (
-    method: string,
-    url: string,
-    status: number,
-    message: string,
-    mode: "error" | "info",
-) => {
-    const logLine = `${new Date().toISOString()} - ${method} ${url} ${status} ${message}\n`;
-
-    await fs.promises.mkdir("logs", { recursive: true });
-    await fs.promises.appendFile("logs/server.log", logLine);
-
-    if (mode === "error") {
-        console.error(logLine);
-    } else {
-        console.log(logLine);
-    }
-};
+import { log } from "./log";
 
 const server = Bun.serve({
     port: 3000,
