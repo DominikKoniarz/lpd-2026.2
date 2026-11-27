@@ -5,7 +5,8 @@ import { getLogLine } from "./log";
 // remove public/index.html (leave public dir created)
 
 const main = async () => {
-    await fs.rm("logs/server.log", { force: true });
+    await fs.rm("logs", { force: true, recursive: true });
+    await fs.mkdir("logs", { recursive: true });
 
     const file = Bun.file("logs/server.log");
     const writer = file.writer();
