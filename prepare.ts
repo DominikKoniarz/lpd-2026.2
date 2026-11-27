@@ -5,6 +5,12 @@ import { getLogLine } from "./log";
 // remove public/index.html (leave public dir created)
 
 const main = async () => {
+    // public
+    await fs.rm("public/index.html", { force: true });
+    await fs.mkdir("public", { recursive: true });
+    // public end
+
+    // logs
     await fs.rm("logs", { force: true, recursive: true });
     await fs.mkdir("logs", { recursive: true });
 
@@ -23,9 +29,7 @@ const main = async () => {
     }
 
     await writer.end();
-
-    await fs.rm("public/index.html", { force: true });
-    await fs.mkdir("public", { recursive: true });
+    // logs end
 };
 
 main();
