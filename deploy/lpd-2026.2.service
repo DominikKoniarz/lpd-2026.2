@@ -2,7 +2,8 @@
 #
 # App lives in /home/dominik/demo (~/demo). systemd does not expand ~.
 # ProtectHome=read-only keeps /home traversable. true hides /home and CHDIR fails.
-# logs/ must already exist: parent is read-only, so the process cannot mkdir it.
+# Whole app dir is writable: prepare deletes and recreates logs/ and public/.
+# A writable logs/ alone breaks after that delete, and new files land on the read-only parent.
 #
 # Install:
 #   sudo cp deploy/lpd-2026.2.service /etc/systemd/system/lpd-2026.2.service
@@ -31,8 +32,8 @@ NoNewPrivileges=true
 ProtectSystem=strict
 ProtectHome=read-only
 PrivateTmp=true
-# home is read-only; logs/ more specific, so it stays writable
-ReadWritePaths=/home/dominik/demo/logs
+# rest of /home stays read-only; demo stays writable
+ReadWritePaths=/home/dominik/demo
 
 [Install]
 WantedBy=multi-user.target
